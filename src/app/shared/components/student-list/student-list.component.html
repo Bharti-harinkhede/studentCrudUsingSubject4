@@ -1,0 +1,38 @@
+<ng-container *ngIf="stdInfo.length > 0;else nostd">
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sr No</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Edit</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let std of stdInfo; let i = index; trackBy : trackById">
+            <th>{{std.fname}}</th>
+            <th>{{std.lname}}</th>
+            <th>{{std.email}}</th>
+            <th>{{std.contact}}</th>
+            <th>
+                <button mat-mini-fab color="primary" (click)="onEdit(std)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </th>
+            <th>
+                <button mat-mini-fab color="warn"
+                (click)="onRemove(std.stdId)"
+                >
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </th>
+        </tr>
+    </tbody>
+</table>
+</ng-container>
+
+<ng-template #nostd>
+    <p class="alet  alert-info p-3"><strong>NO Data Available !!!</strong> </p>
+</ng-template>

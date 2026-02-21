@@ -1,0 +1,46 @@
+<div class="card">
+    <div class="card-body">
+        <form [formGroup]="stdForm" (ngSubmit)="onSubmit()">
+            <div class="form-group" >
+                <label for="fname">First Name</label>
+                <input type="text" class="form-control" formControlName="fname" id="fname">
+                <strong class="text-danger" *ngIf="f['fname'].touched && f['fname'].hasError('required')">
+                First Name Is Required Field
+              </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" class="form-control" formControlName="lname" id="lname">
+                <strong class="text-danger" *ngIf="f['lname'].touched && f['lname'].hasError('required')">
+                Last Name Is Required Field
+              </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" class="form-control" formControlName="email" id="email">
+                <strong class="text-danger" *ngIf="f['email'].touched && f['email'].hasError('required')">
+                EmailIs Required Field
+              </strong>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact</label>
+                <input type="text" class="form-control" formControlName="contact" id="contact">
+                <strong class="text-danger" *ngIf="f['contact'].touched && f['contact'].hasError('required')">
+                Contact Is Required Field
+              </strong>
+            </div>
+
+            <button mat-raised-button color="accent" type="submit" class="w-100"
+            *ngIf="!isInEditMode"
+            >Add Student</button>
+
+            <button mat-raised-button color="accent" type="button" class="w-100"
+             (click)="onUpdate()"
+             *ngIf="isInEditMode"
+            >Update Student</button>
+        </form>
+    </div>
+</div>
